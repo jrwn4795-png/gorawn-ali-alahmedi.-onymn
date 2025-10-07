@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبو القعقاع القيفي</title>
+<style>
+  body {
+    background-color: black;
+    color: #00f;
+    font-family: 'Cairo', sans-serif;
+    text-align: center;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 40px;
+    color: #0ff;
+    text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px #999, 0 15px 20px rgba(255,255,255,0.2) inset;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+  }
+
+  .btn:hover::before {
+    top: 0;
+    left: 0;
+  }
+
+  .btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px #666, 0 20px 25px rgba(255,255,255,0.3) inset;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px #666;
+  }
+
+  .content {
+    margin-top: 30px;
+    font-size: 1.2em;
+    line-height: 1.8em;
+    color: #0ff;
+    text-align: right;
+    direction: rtl;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .social-icons img {
+    width: 60px;
+    margin: 10px;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: transform 0.3s, filter 0.3s;
+  }
+
+  .social-icons img:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 10px #0ff);
+  }
+
+  /* مكعب 3D */
+  .cube-container {
+    perspective: 800px;
+    width: 100px;
+    height: 100px;
+    margin: 30px auto;
+  }
+
+  .cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spin 1s linear infinite; /* دورة واحدة بالثانية */
+  }
+
+  .cube div {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(0,255,255,0.6); /* مكعب مملوء */
+    border: 1px solid #0ff;
+    line-height: 100px;
+    font-size: 0.9em;
+    color: #000;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .front  { transform: rotateY(  0deg) translateZ(50px); }
+  .back   { transform: rotateY(180deg) translateZ(50px); }
+  .right  { transform: rotateY( 90deg) translateZ(50px); }
+  .left   { transform: rotateY(-90deg) translateZ(50px); }
+  .top    { transform: rotateX( 90deg) translateZ(50px); }
+  .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+  @keyframes spin {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); } /* دورة واحدة بالثانية */
+  }
+
+  .phone-icon {
+    width: 24px;
+    margin-top: 5px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px #0ff);
+  }
+</style>
+</head>
+<body>
+
+<div id="mainPage">
+  <h1>أبو القعقاع القيفي</h1>
+  <button class="btn" onclick="showButtons()">اضغط للتعريف</button>
+</div>
+
+<div id="buttonsPage" style="display:none;">
+  <button class="btn" style="background: linear-gradient(145deg,#1e90ff,#00bfff);" onclick="showContent('name')">الاسم</button>
+  <button class="btn" style="background: linear-gradient(145deg,#32cd32,#7cfc00);" onclick="showContent('bio')">السيرة الذاتية</button>
+  <button class="btn" style="background: linear-gradient(145deg,#ff69b4,#ff1493);" onclick="showContent('social')">Social Media</button>
+
+  <div class="cube-container" id="cubeContainer" style="display:none;">
+    <div class="cube" id="cube">
+      <div class="front" id="cubeFace">...</div>
+      <div class="back">Back</div>
+      <div class="right">Right</div>
+      <div class="left">Left</div>
+      <div class="top">Top</div>
+      <div class="bottom">Bottom</div>
+    </div>
+  </div>
+
+  <div class="content" id="contentArea"></div>
+</div>
+
+<script>
+function showButtons() {
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('buttonsPage').style.display = 'block';
+}
+
+function showContent(type) {
+  const contentArea = document.getElementById('contentArea');
+  const cubeContainer = document.getElementById('cubeContainer');
+  const cubeFace = document.getElementById('cubeFace');
+
+  // إظهار المكعب
+  cubeContainer.style.display = 'block';
+  contentArea.style.opacity = 0;
+
+  // تعيين محتوى المكعب حسب الزر
+  if(type === 'name') {
+    cubeFace.innerHTML = 'جرعون علي عبدربه<br>عباد الأحمدي';
+  } else if(type === 'bio') {
+    cubeFace.innerHTML = 'العمر: 19<br>اليمن/البيضاء/المتار<br>السكن: مأرب';
+  } else if(type === 'social') {
+    cubeFace.innerHTML = `
+      Social Media
+      <br>
+      <a href="tel:+967776695374">
+        <img src="https://img.icons8.com/color/48/000000/phone.png" alt="Phone" class="phone-icon">
+      </a>
+    `;
+  }
+
+  // عرض النص أسفل المكعب تدريجيًا
+  let content = '';
+  if(type === 'name') {
+    content = 'جرعون علي عبدربه عباد الأحمدي';
+  } else if(type === 'bio') {
+    content = `العمر: 19 عامًا<br>
+    البلد: اليمن/البيضاء/المتار<br>
+    السكن: مأرب<br>
+    درس إلى الصف السادس في قريته المتار ثم انتقل إلى مأرب وأكمل الثانوية فيها ثم انتقل إلى مركز الهدى بحريب ودرس في البرنامج العلمي سنتين`;
+  } else if(type === 'social') {
+    content = `
+    <div class="social-icons">
+      <a href="https://wa.me/967776695374" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/whatsapp.png" alt="WhatsApp">
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61558783602045" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.tiktok.com/@aboalgagaa.alahmedi711?_t=ZS-90M3gd9fOke&_r=1" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/tiktok--v1.png" alt="TikTok">
+      </a>
+      <a href="https://x.com/aboalgagaa711?t=DMqlYx-eWHwK8zAPDRicdg&s=09" target="_blank">
+        <img src="https://img.icons8.com/color/96/000000/twitter--v1.png" alt="Twitter">
+      </a>
+      <p>رقم الاتصال: +967776695374</p>
+    </div>`;
+  }
+
+  contentArea.innerHTML = content;
+  setTimeout(() => { contentArea.style.opacity = 1; }, 100);
+
+  // إخفاء المكعب بعد 3 ثواني
+  setTimeout(() => { cubeContainer.style.display = 'none'; }, 3000);
+}
+</script>
+
+</body>
+</html>
